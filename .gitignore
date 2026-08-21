@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Production Build
+dist/
+
+# Python & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+*.env
+
+# Logs & Temporary Debug Files
+*.log
+.*.log
+logs/
+*.tmp
+
+# IDE & System Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
