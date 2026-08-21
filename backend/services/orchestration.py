@@ -62,17 +62,17 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 # Model allocation
 # ---------------------------------------------------------------------------
-# 8B Instant    — fast, free, used for triage / extraction / safety
-# 70B Versatile  — deep reasoning, used for diagnosis / test planning / synthesis
-# 11B Vision     — multimodal, used as Agent 0 for image-based modules
-MODEL_FAST = "llama-3.1-8b-instant"
-MODEL_DEEP = "llama-3.3-70b-versatile"
+# GPT-OSS-120B — High-capacity open model used for deep clinical reasoning & orchestration
+# Gemma 4 26B Vision — Multimodal vision model used as Agent 0 for radiographic image analysis
+MODEL_FAST = "openai/gpt-oss-120b"
+MODEL_DEEP = "openai/gpt-oss-120b"
 MODEL_VISION = "google/gemma-4-26b-a4b-it:free"
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 DEFAULT_TIMEOUT_S = 60
 MAX_MODEL_RETRIES = 3
+
 
 
 # ---------------------------------------------------------------------------

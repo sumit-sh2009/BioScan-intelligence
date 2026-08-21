@@ -206,10 +206,13 @@ function severityClass(level) {
 function formatModelName(model) {
   if (!model) return "";
   return model
+    .replace(/^openai\//, "")
+    .replace(/^gpt-oss-/, "GPT-OSS-")
+    .replace(/^gpt-oss\//, "GPT-OSS-")
     .replace(/^llama-/, "Llama ")
     .replace(/-(\d+)b-/, " $1B ")
-    .replace(/-instant$/, "Instant")
-    .replace(/-versatile$/, "Versatile");
+    .replace(/-instant$/, " Instant")
+    .replace(/-versatile$/, " Versatile");
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -4223,12 +4226,12 @@ function ReportView({ report }) {
         {analysis.pipeline && (
           <PipelineMetadata
             states={{
-              triage:     { status: "done", model: "llama-3.1-8b-instant",     output: analysis.pipeline.triage },
-              extract:    { status: "done", model: "llama-3.1-8b-instant",     output: analysis.pipeline.extracted },
-              diagnose:   { status: "done", model: "llama-3.3-70b-versatile",  output: analysis.pipeline.diagnoses },
-              tests:      { status: "done", model: "llama-3.3-70b-versatile",  output: analysis.pipeline.tests },
-              safety:     { status: "done", model: "llama-3.1-8b-instant",     output: analysis.pipeline.safety },
-              synthesize: { status: "done", model: "llama-3.3-70b-versatile",  output: analysis },
+              triage:     { status: "done", model: "openai/gpt-oss-120b", output: analysis.pipeline.triage },
+              extract:    { status: "done", model: "openai/gpt-oss-120b", output: analysis.pipeline.extracted },
+              diagnose:   { status: "done", model: "openai/gpt-oss-120b", output: analysis.pipeline.diagnoses },
+              tests:      { status: "done", model: "openai/gpt-oss-120b", output: analysis.pipeline.tests },
+              safety:     { status: "done", model: "openai/gpt-oss-120b", output: analysis.pipeline.safety },
+              synthesize: { status: "done", model: "openai/gpt-oss-120b", output: analysis },
               ...(analysis.pipeline.vision ? { vision: { status: "done", model: "google/gemma-4-26b-a4b-it:free", output: analysis.pipeline.vision } } : {}),
             }}
             order={analysis.pipeline.vision

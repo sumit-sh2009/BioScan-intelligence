@@ -7,13 +7,13 @@
 [![React 19](https://img.shields.io/badge/Frontend-React_19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Bundler-Vite_6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Groq LPU](https://img.shields.io/badge/Inference-Groq_Llama--3-F05032?style=for-the-badge&logo=groq&logoColor=white)](https://groq.com/)
+[![Groq LPU](https://img.shields.io/badge/Inference-Groq_GPT--OSS--120B-F05032?style=for-the-badge&logo=groq&logoColor=white)](https://groq.com/)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
 <br/>
 
-**BioScan Intelligence** replaces single-prompt LLM black-boxes with a **6-Agent Orchestrated Clinical Team**. Designed to assist medical professionals, BioScan ingests medical imaging (Chest X-Rays), comprehensive lab values (CBC, CMP, Lipid), and cancer risk data — transforming them into structured, review-ready clinical reports with real-time SSE reasoning transparency.
+**BioScan Intelligence** replaces single-prompt LLM black-boxes with a **6-Agent Orchestrated Clinical Team**. Powered by high-capacity open reasoning models (`openai/gpt-oss-120b`), BioScan ingests medical imaging (Chest X-Rays), comprehensive lab values (CBC, CMP, Lipid), and cancer risk data — transforming them into structured, review-ready clinical reports with real-time SSE reasoning transparency.
 
 [Key Features](#-key-features) • [Agent Architecture](#-6-agentic-clinical-team-architecture) • [Live SSE UI](#-real-time-sse-reasoning-interface) • [Quick Start](#-quick-start-guide) • [API Reference](#-api-reference)
 
@@ -25,7 +25,8 @@
 
 - 🏥 **Multi-Modal Clinical Suite**: Supports Radiographic (X-Ray), Hematologic (Blood Panel), and Oncology (Cancer Risk) diagnostic inputs.
 - ⚡ **6-Agent Orchestrated Pipeline**: Modular DAG architecture mimicking real hospital multidisciplinary team (MDT) workflows.
-- 🔀 **Parallel Agent Reasoning**: Diagnostic reasoning and test planning run concurrently to minimize latency.
+- 🚀 **High-Capacity Open Inference**: Standardized on high-performance open weights models (`openai/gpt-oss-120b`) hosted on high-throughput LPUs.
+- 🔀 **Parallel Agent Reasoning**: Diagnostic reasoning and test planning run concurrently to minimize clinical latency.
 - 🛡️ **Autonomous Safety Guardrails**: Dedicated Safety Agent inspects reasoning outputs for hallucinations, contradictions, and unsafe suggestions before final report synthesis.
 - 📡 **Real-Time SSE Streaming**: Live event-driven UI updates showing agent activity, active LLM model, execution timings, and intermediate clinical thoughts.
 - 📊 **Lab Reference Range Engine**: Standardizes and normalizes 24+ biomarker lab values (CBC, CMP, Lipid, Thyroid) with automatic out-of-range flagging.
@@ -38,44 +39,52 @@
 BioScan divides complex medical interpretation into specialized, narrow-scope tasks. This multi-agent decomposition dramatically reduces hallucinations compared to single monolithic LLMs.
 
 ```mermaid
-graph TD
-    A[Patient Data / Lab Values / Image] --> B[Agent 1: Triage Specialist]
-    subgraph Triage & Extraction
-        B -->|Category & Urgency| C[Agent 2: Evidence Extractor]
-        C -->|Normalized Facts & Anomalies| D1[Agent 3: Differential Diagnostician]
-        C -->|Normalized Facts & Anomalies| D2[Agent 4: Test Planner]
+flowchart TD
+    classDef inputNode fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#ffffff,rx:8px,ry:8px;
+    classDef stage1 fill:#0f172a,stroke:#60a5fa,stroke-width:2px,color:#ffffff,rx:8px,ry:8px;
+    classDef stage2 fill:#1e1b4b,stroke:#a78bfa,stroke-width:2px,color:#ffffff,rx:8px,ry:8px;
+    classDef stage3 fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ffffff,rx:8px,ry:8px;
+    classDef reportNode fill:#047857,stroke:#10b981,stroke-width:3px,color:#ffffff,rx:10px,ry:10px;
+
+    A["📥 Patient Data / Image / Lab Values"]:::inputNode --> B
+
+    subgraph SG1 ["Stage 1: Triage & Evidence Extraction"]
+        B["🚨 Agent 1: Triage Specialist<br/><i>(openai/gpt-oss-120b)</i>"]:::stage1
+        C["📋 Agent 2: Evidence Extractor<br/><i>(openai/gpt-oss-120b)</i>"]:::stage1
+        B -->|"Urgency & Category"| C
     end
 
-    subgraph Concurrent Clinical Reasoning
-        D1 -->|Diagnoses & Confidence| E[Agent 5: Safety Reviewer]
-        D2 -->|Follow-up Tests & Referrals| E
+    subgraph SG2 ["Stage 2: Concurrent Reasoning (Parallel)"]
+        D1["🔬 Agent 3: Differential Diagnostician<br/><i>(openai/gpt-oss-120b)</i>"]:::stage2
+        D2["🧪 Agent 4: Test & Interventions Planner<br/><i>(openai/gpt-oss-120b)</i>"]:::stage2
     end
 
-    subgraph Validation & Synthesis
-        E -->|Validated Audit Trace| F[Agent 6: Report Synthesizer]
-        F --> G[Structured JSON Clinical Report]
+    C -->|"Normalized Facts"| D1
+    C -->|"Normalized Facts"| D2
+
+    subgraph SG3 ["Stage 3: Verification & Synthesis"]
+        E["🛡️ Agent 5: Safety Reviewer<br/><i>(openai/gpt-oss-120b)</i>"]:::stage3
+        F["📝 Agent 6: Report Synthesizer<br/><i>(openai/gpt-oss-120b)</i>"]:::stage3
+        E -->|"Validated Audit Trace"| F
     end
 
-    style B fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#fff
-    style C fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#fff
-    style D1 fill:#0f172a,stroke:#8b5cf6,stroke-width:2px,color:#fff
-    style D2 fill:#0f172a,stroke:#8b5cf6,stroke-width:2px,color:#fff
-    style E fill:#1e293b,stroke:#ef4444,stroke-width:2px,color:#fff
-    style F fill:#1e293b,stroke:#10b981,stroke-width:2px,color:#fff
-    style G fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#fff
+    D1 -->|"Diagnoses & Rationale"| E
+    D2 -->|"Workup Plan"| E
+
+    F --> G["📄 Final Structured Clinical Report"]:::reportNode
 ```
 
 ### Agent Specialization Breakdown
 
-| # | Agent Name | Clinical Role | Primary LLM Engine | Execution Mode | Role & Focus |
+| # | Agent Name | Clinical Role | Primary AI Engine | Execution Mode | Role & Focus |
 |---|------------|---------------|-------------------|----------------|--------------|
 | **0** | **Vision Preprocessor** | Radiographic Descriptor | `google/gemma-4-26b-a4b-it:free` | Sequential (Images) | Extracts visual features & anatomical findings from X-rays. |
-| **1** | **Triage Specialist** | Urgency & Classification | `llama-3.1-8b-instant` | Sequential | Assigns triage priority (Emergency, Urgent, Routine) and risk category. |
-| **2** | **Evidence Extractor** | Data Normalization | `llama-3.1-8b-instant` | Sequential | Normalizes raw patient data, flags abnormal lab ranges & findings. |
-| **3** | **Differential Diagnostician** | Clinical Reasoning | `llama-3.3-70b-versatile` | **Parallel** | Generates differential diagnoses with confidence scores & rationale. |
-| **4** | **Test Planner** | Diagnostic Workup | `llama-3.3-70b-versatile` | **Parallel** | Recommends follow-up labs, imaging, and specialist consultations. |
-| **5** | **Safety Reviewer** | Hallucination Guard | `llama-3.1-8b-instant` | Sequential | Cross-checks outputs for unsupported claims, conflicts, or risks. |
-| **6** | **Report Synthesizer** | Summary Generator | `llama-3.3-70b-versatile` | Sequential | Composes the final physician-facing structured clinical report. |
+| **1** | **Triage Specialist** | Urgency & Classification | `openai/gpt-oss-120b` | Sequential | Assigns triage priority (Emergency, Urgent, Routine) and risk category. |
+| **2** | **Evidence Extractor** | Data Normalization | `openai/gpt-oss-120b` | Sequential | Normalizes raw patient data, flags abnormal lab ranges & findings. |
+| **3** | **Differential Diagnostician** | Clinical Reasoning | `openai/gpt-oss-120b` | **Parallel** | Generates differential diagnoses with confidence scores & rationale. |
+| **4** | **Test Planner** | Diagnostic Workup | `openai/gpt-oss-120b` | **Parallel** | Recommends follow-up labs, imaging, and specialist consultations. |
+| **5** | **Safety Reviewer** | Hallucination Guard | `openai/gpt-oss-120b` | Sequential | Cross-checks outputs for unsupported claims, conflicts, or risks. |
+| **6** | **Report Synthesizer** | Summary Generator | `openai/gpt-oss-120b` | Sequential | Composes the final physician-facing structured clinical report. |
 
 ---
 
@@ -84,49 +93,42 @@ graph TD
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Physician as Doctor / User Interface
-    participant API as FastAPI Backend
+    actor Clinician as Clinician (UI)
+    participant Backend as FastAPI Backend
     participant Orchestrator as Clinical Orchestrator
-    participant Groq as Groq LPU Cluster (Llama-3)
+    participant AI as Groq / OpenRouter (GPT-OSS-120B)
 
-    Physician->>API: POST /api/{module}/analyze/stream
-    API-->>Physician: 200 OK (text/event-stream)
-    
-    API->>Orchestrator: Run Pipeline Stream
+    Clinician->>Backend: POST /api/{module}/analyze/stream
+    Backend-->>Clinician: HTTP 200 OK (text/event-stream)
+    Backend->>Orchestrator: Run Pipeline Stream
 
-    rect rgb(30, 41, 59)
-        note over Orchestrator, Groq: Stage 1: Triage & Extraction
-        Orchestrator->>Groq: Agent 1 (Triage) Query
-        Groq-->>Orchestrator: Urgency & Triage Result
-        Orchestrator-->>Physician: SSE event: agent (Agent 1 complete)
-        
-        Orchestrator->>Groq: Agent 2 (Evidence Extractor) Query
-        Groq-->>Orchestrator: Structured Clinical Evidence
-        Orchestrator-->>Physician: SSE event: agent (Agent 2 complete)
+    Note over Clinician, AI: Stage 1 — Clinical Triage & Fact Extraction
+    Orchestrator->>AI: Agent 1 (Triage) Query
+    AI-->>Orchestrator: Urgency Score & Triage Category
+    Orchestrator-->>Clinician: SSE Event: Agent 1 Complete
+
+    Orchestrator->>AI: Agent 2 (Evidence Extractor) Query
+    AI-->>Orchestrator: Normalized Findings & Abnormal Values
+    Orchestrator-->>Clinician: SSE Event: Agent 2 Complete
+
+    Note over Clinician, AI: Stage 2 — Concurrent Clinical Reasoning (Parallel Branching)
+    par Differential Diagnosis Branch
+        Orchestrator->>AI: Agent 3 (Diagnosis) Query
+        AI-->>Orchestrator: Differential Diagnoses & Confidence
+    and Diagnostic Workup Branch
+        Orchestrator->>AI: Agent 4 (Test Planner) Query
+        AI-->>Orchestrator: Recommended Labs & Referrals
     end
+    Orchestrator-->>Clinician: SSE Event: Agents 3 & 4 Complete
 
-    rect rgb(15, 23, 42)
-        note over Orchestrator, Groq: Stage 2: Parallel Execution
-        par Diagnostic Reasoning
-            Orchestrator->>Groq: Agent 3 (Diagnosis) Query
-            Groq-->>Orchestrator: Differential Diagnoses
-        and Diagnostic Workup Plan
-            Orchestrator->>Groq: Agent 4 (Test Planner) Query
-            Groq-->>Orchestrator: Recommended Tests
-        end
-        Orchestrator-->>Physician: SSE event: agent (Agents 3 & 4 complete)
-    end
+    Note over Clinician, AI: Stage 3 — Autonomous Verification & Report Synthesis
+    Orchestrator->>AI: Agent 5 (Safety Reviewer) Query
+    AI-->>Orchestrator: Safety Audit & Hallucination Guard Check
+    Orchestrator-->>Clinician: SSE Event: Agent 5 Complete
 
-    rect rgb(30, 41, 59)
-        note over Orchestrator, Groq: Stage 3: Verification & Synthesis
-        Orchestrator->>Groq: Agent 5 (Safety Reviewer) Query
-        Groq-->>Orchestrator: Safety & Contradiction Audit
-        Orchestrator-->>Physician: SSE event: agent (Agent 5 complete)
-
-        Orchestrator->>Groq: Agent 6 (Synthesizer) Query
-        Groq-->>Orchestrator: Final Clinical Report JSON
-        Orchestrator-->>Physician: SSE event: complete (Final Report Payload)
-    end
+    Orchestrator->>AI: Agent 6 (Report Synthesizer) Query
+    AI-->>Orchestrator: Final JSON Clinical Report
+    Orchestrator-->>Clinician: SSE Event: Complete (Final Payload)
 ```
 
 ---
@@ -146,7 +148,7 @@ sequenceDiagram
 - **HTTP Client & SSL**: Requests + Certifi
 
 ### AI & Inference Infrastructure
-- **Primary LPUs**: [Groq API](https://groq.com/) (`llama-3.1-8b-instant`, `llama-3.3-70b-versatile`)
+- **Primary LPUs**: [Groq API](https://groq.com/) (`openai/gpt-oss-120b`)
 - **Vision Models**: OpenRouter API (`google/gemma-4-26b-a4b-it:free`)
 
 ---
@@ -197,8 +199,8 @@ BioScan Intelligence/
 ### Step 1: Clone Repository
 
 ```bash
-git clone https://github.com/your-username/bioscan-intelligence.git
-cd bioscan-intelligence
+git clone https://github.com/sumit-sh2009/BioScan-intelligence.git
+cd BioScan-intelligence
 ```
 
 ---
@@ -288,7 +290,7 @@ When consuming streaming endpoints, the server emits named events:
 interface AgentEvent {
   agent_index: number;      // 0 to 6
   agent_name: string;       // e.g., "Differential Diagnostician"
-  model: string;            // e.g., "llama-3.3-70b-versatile"
+  model: string;            // e.g., "openai/gpt-oss-120b"
   status: "running" | "complete" | "error";
   thought: string;          // Intermediate clinical rationale
   data?: Record<string, any>; // Partial agent outputs
