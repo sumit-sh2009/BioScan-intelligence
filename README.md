@@ -1,8 +1,6 @@
-<div align="center">
-
 # 🩺 BioScan Intelligence
 
-### *Doctor-Assistive Multi-Modal AI Clinical Decision Support Platform*
+### Doctor-Assistive Multi-Modal AI Clinical Decision Support Platform
 
 [![React 19](https://img.shields.io/badge/Frontend-React_19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Bundler-Vite_6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
@@ -11,15 +9,11 @@
 [![Python 3.12](https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
-<br/>
-
 **BioScan Intelligence** replaces single-prompt LLM black-boxes with a **6-Agent Orchestrated Clinical Team**. Powered by high-capacity open reasoning models (`openai/gpt-oss-120b`), BioScan ingests medical imaging (Chest X-Rays), comprehensive lab values (CBC, CMP, Lipid), and cancer risk data — transforming them into structured, review-ready clinical reports with real-time SSE reasoning transparency.
 
-[Key Features](#-key-features) • [Agent Architecture](#-6-agentic-clinical-team-architecture) • [Live SSE UI](#-real-time-sse-reasoning-interface) • [Quick Start](#-quick-start-guide) • [API Reference](#-api-reference)
+[Key Features](#-key-features) • [Agent Architecture](#-6-agentic-clinical-team-architecture) • [Quick Start](#-quick-start-guide) • [API Reference](#-api-reference)
 
 ---
-
-</div>
 
 ## 🌟 Key Features
 
@@ -46,32 +40,32 @@ flowchart TD
     classDef stage3 fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ffffff,rx:8px,ry:8px;
     classDef reportNode fill:#047857,stroke:#10b981,stroke-width:3px,color:#ffffff,rx:10px,ry:10px;
 
-    A["📥 Patient Data / Image / Lab Values"]:::inputNode --> B
+    A["Patient Data / Image / Lab Values"]:::inputNode --> B
 
-    subgraph SG1 ["Stage 1: Triage & Evidence Extraction"]
-        B["🚨 Agent 1: Triage Specialist<br/><i>(openai/gpt-oss-120b)</i>"]:::stage1
-        C["📋 Agent 2: Evidence Extractor<br/><i>(openai/gpt-oss-120b)</i>"]:::stage1
+    subgraph SG1 ["Stage 1: Triage and Evidence Extraction"]
+        B["Agent 1: Triage Specialist (openai/gpt-oss-120b)"]:::stage1
+        C["Agent 2: Evidence Extractor (openai/gpt-oss-120b)"]:::stage1
         B -->|"Urgency & Category"| C
     end
 
     subgraph SG2 ["Stage 2: Concurrent Reasoning (Parallel)"]
-        D1["🔬 Agent 3: Differential Diagnostician<br/><i>(openai/gpt-oss-120b)</i>"]:::stage2
-        D2["🧪 Agent 4: Test & Interventions Planner<br/><i>(openai/gpt-oss-120b)</i>"]:::stage2
+        D1["Agent 3: Differential Diagnostician (openai/gpt-oss-120b)"]:::stage2
+        D2["Agent 4: Test & Interventions Planner (openai/gpt-oss-120b)"]:::stage2
     end
 
     C -->|"Normalized Facts"| D1
     C -->|"Normalized Facts"| D2
 
     subgraph SG3 ["Stage 3: Verification & Synthesis"]
-        E["🛡️ Agent 5: Safety Reviewer<br/><i>(openai/gpt-oss-120b)</i>"]:::stage3
-        F["📝 Agent 6: Report Synthesizer<br/><i>(openai/gpt-oss-120b)</i>"]:::stage3
+        E["Agent 5: Safety Reviewer (openai/gpt-oss-120b)"]:::stage3
+        F["Agent 6: Report Synthesizer (openai/gpt-oss-120b)"]:::stage3
         E -->|"Validated Audit Trace"| F
     end
 
     D1 -->|"Diagnoses & Rationale"| E
     D2 -->|"Workup Plan"| E
 
-    F --> G["📄 Final Structured Clinical Report"]:::reportNode
+    F --> G["Final Structured Clinical Report"]:::reportNode
 ```
 
 ### Agent Specialization Breakdown
@@ -136,18 +130,21 @@ sequenceDiagram
 ## 💻 Tech Stack Overview
 
 ### Frontend
+
 - **Framework**: [React 19](https://react.dev/) + [Vite 6](https://vitejs.dev/)
 - **Styling**: Vanilla CSS3 + Modern Design System (Glassmorphism, Dark Mode Palette, Responsive Flex/Grid)
 - **Icons**: [Lucide React](https://lucide.dev/)
 - **Routing & State**: React Hooks & Custom `useClinicalPipeline` SSE Hook
 
 ### Backend
+
 - **Framework**: [FastAPI 0.115](https://fastapi.tiangolo.com/) (Async ASGI)
 - **Server**: [Uvicorn](https://www.uvicorn.org/) (Standard)
 - **Data Validation**: [Pydantic v2](https://docs.pydantic.dev/)
 - **HTTP Client & SSL**: Requests + Certifi
 
 ### AI & Inference Infrastructure
+
 - **Primary LPUs**: [Groq API](https://groq.com/) (`openai/gpt-oss-120b`)
 - **Vision Models**: OpenRouter API (`google/gemma-4-26b-a4b-it:free`)
 
@@ -155,7 +152,7 @@ sequenceDiagram
 
 ## 📁 Repository Structure
 
-```
+```text
 BioScan Intelligence/
 ├── backend/
 │   ├── services/
@@ -190,6 +187,7 @@ BioScan Intelligence/
 ## 🚀 Quick Start Guide
 
 ### Prerequisites
+
 - **Node.js**: v18.0.0 or higher
 - **Python**: 3.10, 3.11, or 3.12
 - **Groq API Key**: Free key available at [console.groq.com](https://console.groq.com)
@@ -249,20 +247,22 @@ npm install
 
 ### Step 5: Run BioScan Locally
 
-**Option A: Dual Terminal Execution**
+#### Dual Terminal Execution
 
 Terminal 1 (Backend API):
+
 ```bash
 npm run api
 # Or directly: python -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 Terminal 2 (Frontend App):
+
 ```bash
 npm run dev
 ```
 
-Open your browser at `http://127.0.0.1:5173`.
+Open your browser at `<http://127.0.0.1:5173>`.
 
 ---
 
@@ -309,10 +309,12 @@ interface CompleteEvent {
 ## 🩺 Diagnostic Suites Supported
 
 ### 1. 🫁 Chest Radiography Suite
+
 - Ingests image files (PNG/JPEG) or standard base64 payloads.
 - Evaluates opacity, consolidations, cardiomegaly, pleural effusions, pneumothorax, and pulmonary vascularity.
 
 ### 2. 🩸 Blood Hematology & Metabolic Suite
+
 - Accepts CBC, CMP, Lipid, Thyroid, and Cardiac biomarker inputs.
 - Automatically compares patient values against standardized reference boundaries:
 
@@ -326,6 +328,7 @@ interface CompleteEvent {
 | **TSH** | 0.45 - 4.5 | mIU/L | Thyroid regulatory status |
 
 ### 3. 🎗️ Multi-Organ Cancer Risk Suite
+
 - Stratifies clinical risk profiles across early warning indicators.
 - Correlates symptoms, risk factors, and tumor markers to guide targeted secondary screening.
 
@@ -360,11 +363,3 @@ npm run build
 ## 📜 License
 
 Distributed under the **MIT License**. See `LICENSE` for more information.
-
----
-
-<div align="center">
-
-Made with ❤️ for modern healthcare innovation and clinical decision support.
-
-</div>
